@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register • Healthcare Insurance Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <div class="card" style="max-width: 560px; margin: 0 auto">
+        <h1>Create your account</h1>
+        <p class="sub">Password must be 10+ chars and include upper, lower, and a number.</p>
+
+        <form id="form" autocomplete="on">
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required />
+
+          <button type="submit">Register</button>
+        </form>
+
+        <p class="small" style="margin-top: 14px">
+          Already have an account? <a href="/login.html">Sign in</a>
+        </p>
+        <div id="msg" class="msg" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/register.js"></script>
+  </body>
+</html>

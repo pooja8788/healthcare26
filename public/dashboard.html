@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard • Healthcare Insurance Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <div class="toolbar">
+        <div>
+          <h1 style="margin: 0">Dashboard</h1>
+          <p class="sub" style="margin: 6px 0 0" id="who"></p>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <span class="pill">Server: <strong>http://localhost:4000</strong></span>
+          <button class="secondary" type="button" id="logout" style="width: auto; margin: 0">
+            Log out
+          </button>
+        </div>
+      </div>
+
+      <div id="msg" class="msg" aria-live="polite"></div>
+
+      <div id="adminBanner" class="card" style="margin-top: 16px; display: none">
+        <h2 style="margin-top: 0">Administrator</h2>
+        <p class="sub" style="margin-bottom: 0">
+          You can review every policy and claim. Claim status changes save immediately.
+        </p>
+      </div>
+
+      <div id="userForms" style="display: none">
+        <div class="card" style="margin-top: 16px">
+          <h2 style="margin-top: 0">Policy management</h2>
+          <p class="sub">Create and manage your insurance policies.</p>
+
+          <form id="policyForm">
+            <div class="row">
+              <div>
+                <label for="policyName">Policy name</label>
+                <input id="policyName" required />
+              </div>
+              <div>
+                <label for="amount">Coverage amount</label>
+                <input id="amount" type="number" min="0" step="0.01" required />
+              </div>
+            </div>
+            <button type="submit">Add policy</button>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <h2 style="margin-top: 0">Claim submission</h2>
+          <p class="sub">Submit a claim for review.</p>
+
+          <form id="claimForm">
+            <label for="description">Description</label>
+            <textarea id="description" required></textarea>
+            <button type="submit">Submit claim</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px">
+        <h2 style="margin-top: 0">Policies</h2>
+        <p class="sub" id="policiesHint"></p>
+        <table>
+          <tbody id="policiesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top: 16px">
+        <h2 style="margin-top: 0">Claims</h2>
+        <p class="sub" id="claimsHint"></p>
+        <table>
+          <tbody id="claimsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>
